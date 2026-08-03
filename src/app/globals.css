@@ -1101,3 +1101,34 @@ body {
     width: 100%;
   }
 }
+
+
+/* .logo */
+.project-logo {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  border-radius: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+
+  background: linear-gradient(135deg, #1877f2, #6c5ce7);
+  color: white;
+
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+
+  box-shadow: 0 10px 25px rgba(24, 119, 242, 0.28);
+}
+
+.project-logo span:first-child {
+  transform: translateY(-2px);
+}
+
+.project-logo span:last-child {
+  transform: translateY(2px);
+}
