@@ -10,17 +10,19 @@ export default function WelcomePage() {
   const router = useRouter();
 
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [checkingAuth, setCheckingAuth] = useState(true);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      if (currentUser) {
-        setUser(currentUser);
-      } else {
-        router.push("/login");
+      if (!currentUser) {
+        // Login نہ ہونے کی صورت میں فوراً login page پر بھیجو
+        router.replace("/login");
+        return;
       }
 
-      setLoading(false);
+      // User login ہے
+      setUser(currentUser);
+      setCheckingAuth(false);
     });
 
     return () => unsubscribe();
@@ -29,7 +31,7 @@ export default function WelcomePage() {
   const handleLogout = async () => {
     try {
       await signOut(auth);
-      router.push("/login");
+      router.replace("/login");
     } catch (error) {
       console.error("Logout error:", error);
     }
@@ -43,12 +45,14 @@ export default function WelcomePage() {
     router.push("/documentation");
   };
 
-  if (loading) {
-    return (
-      <div className="welcome-loading">
-        <h2>Loading...</h2>
-      </div>
-    );
+  // Firebase جب تک فیصلہ نہ کرے، Welcome page بالکل render نہ کرو
+  if (checkingAuth) {
+    return null;
+  }
+
+  // extra protection
+  if (!user) {
+    return null;
   }
 
   return (

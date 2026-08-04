@@ -1,59 +1,3 @@
-// "use client";
-
-// import { useState } from "react";
-// import { createUserWithEmailAndPassword } from "firebase/auth";
-// import { auth } from "../lib/firebase";
-// import { useRouter } from "next/navigation";
-
-// export default function SignupForm() {
-//   const router = useRouter();
-
-//   const [email, setEmail] = useState("");
-//   const [password, setPassword] = useState("");
-
-//   const handleSignup = async (e) => {
-//     e.preventDefault();
-
-//     try {
-//       await createUserWithEmailAndPassword(auth, email, password);
-
-//       alert("Account Created Successfully!");
-
-//       setEmail("");
-//       setPassword("");
-
-//       router.push("/login");
-//     } catch (error) {
-//       alert(error.message);
-//     }
-//   };
-
-//   return (
-//     <form onSubmit={handleSignup} className="signup-box">
-
-//       <h2>Create New Account</h2>
-
-//       <input
-//         type="email"
-//         placeholder="Email Address"
-//         value={email}
-//         onChange={(e) => setEmail(e.target.value)}
-//       />
-
-//       <input
-//         type="password"
-//         placeholder="Password"
-//         value={password}
-//         onChange={(e) => setPassword(e.target.value)}
-//       />
-
-//       <button type="submit" className="signup-submit">
-//         Sign Up
-//       </button>
-
-//     </form>
-//   );
-// }
 
 
 "use client";
@@ -158,3 +102,4 @@ export default function SignupForm() {
     </form>
   );
 }
+

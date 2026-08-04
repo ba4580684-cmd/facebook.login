@@ -46,11 +46,11 @@ body {
   font-size: 64px;
   font-weight: 700;
   letter-spacing: -3px;
-  margin-bottom: 10px;
+  margin-bottom: 23px;
 }
 
 .login-info p {
-  color: #1c1e21;
+  color: #08172c;
   font-size: 27px;
   line-height: 1.25;
   max-width: 500px;
@@ -128,7 +128,7 @@ body {
 }
 
 .forgot-password:hover {
-  text-decoration: underline;
+  text-decoration:overline;
 }
 
 /* Divider */

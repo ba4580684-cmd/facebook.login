@@ -79,6 +79,7 @@ export default function LoginForm() {
         className="login-btn"
         disabled={loading}
       >
+        {/* ternary operator */}
         {loading ? "Logging in..." : "Log In"}
       </button>
 
